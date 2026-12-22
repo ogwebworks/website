@@ -61,5 +61,7 @@
       "/.well-known/openid-configuration"
     ]
   },
+  // Required by `wrangler preview`, which builds non-production branches.
+  "previews": {},
   "observability": { "enabled": true }
 }
