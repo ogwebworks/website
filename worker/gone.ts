@@ -1,0 +1,76 @@
+/**
+ * Paths that answer 410 Gone: addresses bots request that this site does not serve.
+ * Any path outside /api/* must also be listed in `run_worker_first` in wrangler.jsonc,
+ * otherwise static assets answer first and the request gets the normal 404 page.
+ */
+const GONE_PATHS = new Set([
+  "/register/",
+  "/user/.env",
+  "/mailer.properties.bak",
+  "/.aws/credentials.bak",
+  "/cache/.git/config",
+  "/.idea/deployment.xml",
+  "/members/.git/config",
+  "/api/config.pem",
+  "/.env",
+  "/v1/.env",
+  "/.env.backup2",
+  "/.env.orig",
+  "/config/database.yml",
+  "/.git/description",
+  "/core/backup/env.sql",
+  "/config/static/sample.bak",
+  "/.codex/config.toml",
+  "/smtp/azure/sendmail.env",
+  "/backup.sql",
+  "/examples/react-dashboard/backend/.env",
+  "/backend/.env",
+  "/mail",
+  "/api",
+  "/_cat/indices",
+  "/api/contents",
+  "/api/env",
+  "/_debugbar",
+  "/cve202615748/",
+  "/graphql",
+  "/wp-content/uploads/",
+  "/wp-includes/",
+  "/api/actuator/%3B/env",
+  "/actuator/env",
+  "/register/livewire/update",
+  "/manage/env",
+  "/_next/static/chunks/2urr6-fm2smyv.js.map",
+  "/_next/static/chunks/430scp6hu-vk-.js.map",
+  "/_next/static/chunks/2j1qdg6u05qhu.js.map",
+  "/_next/static/chunks/3qsw1t9r5au36.js.map",
+  "/_next/static/chunks/310vm2bl3xxpt.js.map",
+  "/_next/static/chunks/3k238r4rfnwre.js.map",
+  "/_next/static/chunks/2d9re5mq9gmqe.js.map",
+  "/_next/static/chunks/39w5i49kyhd-9.js.map",
+  "/_next/static/chunks/35acmph4qo2nx.js.map",
+  "/_next/static/chunks/0wfkxa_mb86fu.js.map",
+  "/config.json",
+  "/runtime-config.json",
+  "/firebase-config.json",
+  "/env.json",
+  "/.env.production",
+  "/.git/config",
+  "/.well-known/openid-configuration",
+  "/api/auth/providers",
+  "/api/config",
+]);
+
+export const isGone = (pathname: string) => GONE_PATHS.has(pathname);
+
+export const goneResponse = () =>
+  new Response(
+    '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>410 Gone</title><h1>410 Gone</h1><p>This page is not available. <a href="/">Go to the homepage</a></p></html>',
+    {
+      status: 410,
+      headers: {
+        "Content-Type": "text/html; charset=utf-8",
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "SAMEORIGIN",
+      },
+    },
+  );
